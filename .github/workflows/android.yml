@@ -1,0 +1,27 @@
+
+name: Build JARVIS Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Compiler JARVIS
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          buildozer_version: stable
+
+      - name: Enregistrer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-ULTIMATE-V5
+          path: ${{ steps.buildozer.outputs.filename }}
+          if-no-files-found: error
+          
